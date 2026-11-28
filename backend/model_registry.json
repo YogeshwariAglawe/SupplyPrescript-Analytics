@@ -1,30 +1,79 @@
 {
-  "current_version": "v1.3.0",
-  "last_retrained_at": "2026-11-25T14:07:11.398491+00:00",
+  "current_version": "v1.20.0",
+  "last_retrained_at": "2026-11-26T13:15:05.582684+00:00",
   "last_accuracy": 0.9951,
-  "last_trigger_reason": "API Studio check",
-  "retrain_count": 3,
+  "last_trigger_reason": "UI closed-loop retrain trigger",
+  "retrain_count": 20,
   "history": [
     {
-      "version": "v1.3.0",
-      "retrained_at": "2026-11-25T14:07:11.398491+00:00",
+      "version": "v1.20.0",
+      "retrained_at": "2026-11-26T13:15:05.582684+00:00",
       "accuracy": 0.9951,
       "training_rows": 1015,
-      "trigger_reason": "API Studio check"
+      "trigger_reason": "UI closed-loop retrain trigger"
     },
     {
-      "version": "v1.2.0",
-      "retrained_at": "2026-11-25T14:06:46.354047+00:00",
+      "version": "v1.19.0",
+      "retrained_at": "2026-11-26T13:15:03.916733+00:00",
       "accuracy": 0.9951,
       "training_rows": 1015,
-      "trigger_reason": "Auto discrepancy trigger (Detected 1 cost discrepancy(ies) across 19 evaluated decisions)"
+      "trigger_reason": "Forced UI operator retrain"
     },
     {
-      "version": "v1.1.0",
-      "retrained_at": "2026-11-23T16:28:53.332005+00:00",
+      "version": "v1.18.0",
+      "retrained_at": "2026-11-26T13:14:47.386246+00:00",
       "accuracy": 0.9951,
       "training_rows": 1015,
-      "trigger_reason": "CLI closed-loop check"
+      "trigger_reason": "UI closed-loop retrain trigger"
+    },
+    {
+      "version": "v1.17.0",
+      "retrained_at": "2026-11-26T13:14:43.876646+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "Forced UI operator retrain"
+    },
+    {
+      "version": "v1.16.0",
+      "retrained_at": "2026-11-26T13:13:48.073152+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "UI closed-loop retrain trigger"
+    },
+    {
+      "version": "v1.15.0",
+      "retrained_at": "2026-11-26T13:13:46.619215+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "Forced UI operator retrain"
+    },
+    {
+      "version": "v1.14.0",
+      "retrained_at": "2026-11-26T13:13:44.665356+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "UI closed-loop retrain trigger"
+    },
+    {
+      "version": "v1.13.0",
+      "retrained_at": "2026-11-26T13:13:42.297238+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "Forced UI operator retrain"
+    },
+    {
+      "version": "v1.12.0",
+      "retrained_at": "2026-11-26T13:13:38.518146+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "Forced UI operator retrain"
+    },
+    {
+      "version": "v1.11.0",
+      "retrained_at": "2026-11-26T13:13:34.578169+00:00",
+      "accuracy": 0.9951,
+      "training_rows": 1015,
+      "trigger_reason": "UI closed-loop retrain trigger"
     }
   ]
 }
