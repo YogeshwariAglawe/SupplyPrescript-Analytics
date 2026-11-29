@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import DecisionRoiSection from './DecisionRoiSection';
 import ModelRegistryCard from './ModelRegistryCard';
+import OptimizationSummaryCard from './OptimizationSummaryCard';
 
 export default function App() {
   const [shipmentId, setShipmentId] = useState('SP-00001');
@@ -12,8 +13,6 @@ export default function App() {
   const [roiData, setRoiData] = useState(null);
   const [roiLoading, setRoiLoading] = useState(false);
   const [roiError, setRoiError] = useState("");
-
-  // HITL override draft state keyed by prescription index
   const [hitlDrafts, setHitlDrafts] = useState({});
 
   const fetchLogs = async () => {
@@ -61,9 +60,7 @@ export default function App() {
     try {
       const response = await fetch('http://localhost:8000/predict', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shipment_id: shipmentId }),
       });
 
@@ -77,6 +74,7 @@ export default function App() {
         confidence: data.confidence,
         estimatedDelay: data.estimated_delay,
         prescriptions: data.prescriptions || [],
+        optimizationSummary: data.optimization_summary || null,
       });
     } catch (err) {
       setError('Backend connection error. Make sure FastAPI server is running.');
@@ -93,14 +91,10 @@ export default function App() {
   const updateHitlDraft = (idx, field, value) => {
     setHitlDrafts((prev) => ({
       ...prev,
-      [idx]: {
-        ...prev[idx],
-        [field]: value,
-      },
+      [idx]: { ...prev[idx], [field]: value },
     }));
   };
 
-  // HITL Approve, Override, or Reject decision write-back
   const handleHitlDecision = async (rec, idx, mode = 'approve') => {
     const rowKey = `${idx}-${mode}`;
     setExecutingId(rowKey);
@@ -111,9 +105,7 @@ export default function App() {
         ? Math.max(0, parseFloat(draft.budget) || 0.0)
         : defaultCost;
 
-      const noteSuffix = draft.note && draft.note.trim()
-        ? ` [HITL: ${draft.note.trim()}]`
-        : '';
+      const noteSuffix = draft.note && draft.note.trim() ? ` [HITL: ${draft.note.trim()}]` : '';
 
       let statusLabel = 'HITL Approved & Executed';
       let budgetToLog = defaultCost;
@@ -136,9 +128,7 @@ export default function App() {
 
       const response = await fetch('http://localhost:8000/execute-decision', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
@@ -157,7 +147,6 @@ export default function App() {
 
   return (
     <div style={{ backgroundColor: '#0B0F17', color: '#F8FAFC', minHeight: '100vh', padding: '40px 20px', fontFamily: 'system-ui, sans-serif' }}>
-      {/* header */}
       <div style={{ maxWidth: '900px', margin: '0 auto 40px auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #1E293B', paddingBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ backgroundColor: '#2563EB', color: '#fff', width: '36px', height: '36px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>SP</div>
@@ -172,7 +161,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* main container */}
       <div style={{ maxWidth: '760px', margin: '0 auto', backgroundColor: '#161C28', border: '1px solid #1E293B', borderRadius: '16px', padding: '32px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, margin: '0 0 8px 0' }}>Shipment Delay Risk Lookup</h2>
         <p style={{ fontSize: '14px', color: '#94A3B8', margin: '0 0 24px 0' }}>Enter a tracking ID to calculate real-time delay probabilities via FastAPI.</p>
@@ -196,7 +184,6 @@ export default function App() {
 
         {result && (
           <div style={{ marginTop: '32px', paddingTop: '24px', borderTop: '1px solid #1E293B' }}>
-            {/* prediction metric cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
               <div style={{ backgroundColor: '#0B0F17', padding: '16px', borderRadius: '12px', border: '1px solid #1E293B' }}>
                 <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>Risk Status</span>
@@ -212,7 +199,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Human-in-the-Loop Prescriptive Review Panel */}
+            <OptimizationSummaryCard summary={result.optimizationSummary} />
+
             {result.prescriptions && result.prescriptions.length > 0 && (
               <div style={{ marginTop: '24px', backgroundColor: '#0B0F17', padding: '20px', borderRadius: '12px', border: '1px solid #1E293B' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
@@ -277,7 +265,6 @@ export default function App() {
                           </div>
                         </div>
 
-                        {/* Optional HITL override inputs */}
                         <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '8px', marginTop: '12px' }}>
                           <input
                             type="number"
@@ -305,13 +292,9 @@ export default function App() {
           </div>
         )}
 
-        {/* ROI & Closed-Loop Section */}
         <DecisionRoiSection roiData={roiData} loading={roiLoading} error={roiError} onRefresh={fetchRoiAnalytics} />
-
-        {/* Model Registry & Retraining Card */}
         <ModelRegistryCard />
 
-        {/* Audit Logs Table Section */}
         <div style={{ marginTop: '32px', paddingTop: '24px', borderTop: '1px solid #1E293B' }}>
           <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#F8FAFC', margin: '0 0 12px 0' }}>Operational Audit Logs</h3>
           <div style={{ overflowX: 'auto' }}>
@@ -345,7 +328,6 @@ export default function App() {
             </table>
           </div>
         </div>
-
       </div>
     </div>
   );
