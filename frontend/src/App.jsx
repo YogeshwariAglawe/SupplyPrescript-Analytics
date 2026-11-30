@@ -3,6 +3,8 @@ import DecisionRoiSection from './DecisionRoiSection';
 import ModelRegistryCard from './ModelRegistryCard';
 import OptimizationSummaryCard from './OptimizationSummaryCard';
 
+const SAMPLE_SHIPMENTS = ['SP-00001', 'SP-00004', 'SP-00009', 'SP-00015'];
+
 export default function App() {
   const [shipmentId, setShipmentId] = useState('SP-00001');
   const [loading, setLoading] = useState(false);
@@ -51,8 +53,7 @@ export default function App() {
     fetchRoiAnalytics();
   }, []);
 
-  const handlePredict = async (e) => {
-    e.preventDefault();
+  const runPrediction = async (targetId) => {
     setLoading(true);
     setError(null);
     setHitlDrafts({});
@@ -61,7 +62,7 @@ export default function App() {
       const response = await fetch('http://localhost:8000/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ shipment_id: shipmentId }),
+        body: JSON.stringify({ shipment_id: targetId }),
       });
 
       if (!response.ok) {
@@ -81,6 +82,16 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handlePredict = async (e) => {
+    e.preventDefault();
+    await runPrediction(shipmentId);
+  };
+
+  const handleQuickSelect = async (sampleId) => {
+    setShipmentId(sampleId);
+    await runPrediction(sampleId);
   };
 
   const parseCost = (costImpact) => {
@@ -133,8 +144,7 @@ export default function App() {
       });
 
       if (response.ok) {
-        fetchLogs();
-        fetchRoiAnalytics();
+        await Promise.all([fetchLogs(), fetchRoiAnalytics()]);
       } else {
         alert("Failed to record HITL decision on backend.");
       }
@@ -163,7 +173,7 @@ export default function App() {
 
       <div style={{ maxWidth: '760px', margin: '0 auto', backgroundColor: '#161C28', border: '1px solid #1E293B', borderRadius: '16px', padding: '32px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)' }}>
         <h2 style={{ fontSize: '20px', fontWeight: 500, margin: '0 0 8px 0' }}>Shipment Delay Risk Lookup</h2>
-        <p style={{ fontSize: '14px', color: '#94A3B8', margin: '0 0 24px 0' }}>Enter a tracking ID to calculate real-time delay probabilities via FastAPI.</p>
+        <p style={{ fontSize: '14px', color: '#94A3B8', margin: '0 0 16px 0' }}>Enter a tracking ID or pick a sample shipment to evaluate risk and HiGHS optimization.</p>
 
         <form onSubmit={handlePredict} style={{ display: 'flex', gap: '12px' }}>
           <input
@@ -174,11 +184,38 @@ export default function App() {
           />
           <button
             type="submit"
+            disabled={loading}
             style={{ backgroundColor: '#2563EB', color: '#fff', border: 'none', borderRadius: '10px', padding: '12px 24px', fontWeight: 500, cursor: 'pointer', fontSize: '14px' }}
           >
             {loading ? 'Analyzing...' : 'Predict Delay'}
           </button>
         </form>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
+          <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>Samples:</span>
+          {SAMPLE_SHIPMENTS.map((id) => {
+            const active = shipmentId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => handleQuickSelect(id)}
+                disabled={loading}
+                style={{
+                  backgroundColor: active ? 'rgba(56, 189, 248, 0.15)' : '#0B0F17',
+                  color: active ? '#38BDF8' : '#94A3B8',
+                  border: active ? '1px solid #38BDF8' : '1px solid #1E293B',
+                  borderRadius: '6px',
+                  padding: '4px 10px',
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                }}
+              >
+                {id}
+              </button>
+            );
+          })}
+        </div>
 
         {error && <div style={{ color: '#EF4444', fontSize: '13px', marginTop: '16px' }}>{error}</div>}
 
