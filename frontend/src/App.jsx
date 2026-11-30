@@ -170,7 +170,7 @@ export default function App() {
           <div style={{ backgroundColor: '#2563EB', color: '#fff', width: '36px', height: '36px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>SP</div>
           <div>
             <h1 style={{ fontSize: '18px', margin: 0, fontWeight: 600 }}>SupplyPrescript</h1>
-            <p style={{ fontSize: '12px', color: '#94A3B8', margin: 0 }}>Closed-Loop Operational Analytics • HITL Enabled</p>
+            <p style={{ fontSize: '12px', color: '#94A3B8', margin: 0 }}>Closed-Loop Operational Analytics - HITL Enabled</p>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#10B981' }}>
@@ -258,7 +258,7 @@ export default function App() {
             {result.prescriptions && result.prescriptions.length > 0 && (
               <div style={{ marginTop: '24px', backgroundColor: '#0B0F17', padding: '20px', borderRadius: '12px', border: '1px solid #1E293B' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#38BDF8', margin: 0 }}>Prescriptive Actions • HITL Review</h3>
+                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#38BDF8', margin: 0 }}>Prescriptive Actions - HITL Review</h3>
                   <span style={{ fontSize: '11px', color: '#94A3B8' }}>Approve, override budget/note, or reject</span>
                 </div>
                 <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
@@ -283,7 +283,7 @@ export default function App() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
                           <div>
                             <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>
-                              {rec.action_id} • Feasibility: {rec.feasibility}
+                              {rec.action_id} - Feasibility: {rec.feasibility}
                             </div>
                             <div style={{ fontSize: '14px', fontWeight: 500, color: '#F8FAFC', marginTop: '2px' }}>{rec.title}</div>
                             <div style={{ fontSize: '12px', color: '#10B981', marginTop: '4px' }}>
