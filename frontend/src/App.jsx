@@ -94,6 +94,12 @@ export default function App() {
     await runPrediction(sampleId);
   };
 
+  const handleClearResult = () => {
+    setResult(null);
+    setError(null);
+    setHitlDrafts({});
+  };
+
   const parseCost = (costImpact) => {
     if (typeof costImpact === 'number') return costImpact;
     return parseFloat(String(costImpact || 0).replace(/[^0-9.]/g, '')) || 0.0;
@@ -155,6 +161,8 @@ export default function App() {
     }
   };
 
+  const riskStatusColor = result?.status === 'Delayed Risk' ? '#F59E0B' : '#10B981';
+
   return (
     <div style={{ backgroundColor: '#0B0F17', color: '#F8FAFC', minHeight: '100vh', padding: '40px 20px', fontFamily: 'system-ui, sans-serif' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto 40px auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #1E293B', paddingBottom: '20px' }}>
@@ -189,6 +197,15 @@ export default function App() {
           >
             {loading ? 'Analyzing...' : 'Predict Delay'}
           </button>
+          {result && (
+            <button
+              type="button"
+              onClick={handleClearResult}
+              style={{ backgroundColor: '#0B0F17', color: '#94A3B8', border: '1px solid #334155', borderRadius: '10px', padding: '12px 16px', fontWeight: 500, cursor: 'pointer', fontSize: '14px' }}
+            >
+              Clear
+            </button>
+          )}
         </form>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
@@ -224,7 +241,7 @@ export default function App() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
               <div style={{ backgroundColor: '#0B0F17', padding: '16px', borderRadius: '12px', border: '1px solid #1E293B' }}>
                 <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>Risk Status</span>
-                <div style={{ fontSize: '16px', fontWeight: 600, color: '#10B981', marginTop: '6px' }}>{result.status}</div>
+                <div style={{ fontSize: '16px', fontWeight: 600, color: riskStatusColor, marginTop: '6px' }}>{result.status}</div>
               </div>
               <div style={{ backgroundColor: '#0B0F17', padding: '16px', borderRadius: '12px', border: '1px solid #1E293B' }}>
                 <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>Prediction Score</span>
